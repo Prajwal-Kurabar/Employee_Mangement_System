@@ -1,0 +1,562 @@
+Employee Management System — Frontend
+
+Overview
+--------
+This directory contains the frontend for the Employee Management System (EMS). It's a React application built with Vite and styled with Tailwind CSS. The frontend consumes a REST API provided by the Spring Boot backend.
+
+Goals of this document
+- Provide a quick GitHub-friendly reference so contributors and maintainers can get the frontend running locally.
+
+Table of contents
+- Quick start
+- Scripts
+- Environment variables
+- API endpoints (expected)
+- Project structure
+- Development notes
+- Troubleshooting
+- Contributing
+- License
+
+Quick start
+-----------
+Prerequisites
+- Node.js v16+ (LTS recommended)
+- npm (comes with Node.js)
+- Backend API running (default: `http://localhost:8080/api`)
+
+Install dependencies and run dev server (PowerShell)
+
+```powershell
+cd C:\Users\kurab\Downloads\EmpMangement\front-end
+npm install
+npm run dev
+```
+
+Open the browser at the URL shown by Vite (commonly `http://localhost:5173`).
+
+Build for production
+
+```powershell
+npm run build
+npm run preview   # preview the production build locally
+```
+
+Scripts
+-------
+- `npm run dev` — Start Vite dev server with HMR
+- `npm run build` — Create production build in `dist/`
+- `npm run preview` — Serve production build locally
+- `npm run lint` — Run ESLint
+
+Environment variables
+---------------------
+The frontend currently uses a hard-coded API base in `src/services/api.js`:
+
+```js
+const API_BASE_URL = "http://localhost:8080/api";
+```
+
+To make this configurable in a production-friendly way, add a `.env` file at the `front-end/` root and use Vite's env variables (prefix with `VITE_`). Example:
+
+`.env` (example)
+
+```
+VITE_API_BASE_URL=http://localhost:8080/api
+```
+
+Then update `src/services/api.js` to read `import.meta.env.VITE_API_BASE_URL` instead of the hard-coded string.
+
+API endpoints (expected)
+------------------------
+The frontend expects the following endpoints (base: `/api`):
+
+- `GET /api/employees` — list employees
+- `POST /api/employees` — create employee
+- `GET /api/employees/{id}` — get employee
+- `PUT /api/employees/{id}` — update employee
+- `DELETE /api/employees/{id}` — delete employee
+- `POST /api/attendance` — mark attendance
+- `GET /api/audit` — audit logs
+- `POST /api/salary` — process salary
+
+If your backend uses a different base path or port, set `VITE_API_BASE_URL` accordingly.
+
+Project structure (important files)
+----------------------------------
+- `package.json` — dependencies and scripts
+- `vite.config.js` — Vite config
+- `tailwind.config.js` — Tailwind config
+- `src/main.jsx` — React entrypoint
+- `src/App.jsx` — root app component
+- `src/services/api.js` — API base and endpoint helpers
+- `src/components/` — UI and feature components (Employee, Attendance, Salary, Audit)
+
+Development notes
+-----------------
+- Use React Router for page navigation (already in project).
+- Keep API calls centralized in `src/services/api.js`.
+- Use Tailwind utility classes; rebuild (`npm run build`) before deploying static files.
+
+Linting
+-------
+- ESLint is configured. Run:
+
+```powershell
+npm run lint
+```
+
+Troubleshooting
+---------------
+- CORS errors: enable CORS on the backend or configure a Vite proxy in `vite.config.js`.
+- Backend not reachable: verify backend is running and `VITE_API_BASE_URL` or `src/services/api.js` points to the correct host and port.
+- Port conflicts: Vite will pick another port if `5173` is in use — check the terminal.
+
+Deployment
+----------
+Build the frontend and serve static files from any static host (Netlify, Vercel, GitHub Pages, or a web server):
+
+```powershell
+npm run build
+# deploy the contents of dist/
+```
+
+If you host the frontend under the same origin as the backend, you can serve `dist/` contents from the backend server and skip CORS.
+
+Contributing
+------------
+1. Fork the repo and create a feature branch: `git checkout -b feat/your-feature`
+2. Implement your feature and add tests where applicable
+3. Run lint and ensure no errors
+4. Open a pull request describing your changes
+
+Suggested additions:
+- Add `front-end/.env.example` containing `VITE_API_BASE_URL`.
+- Convert this file to `README.md` and add screenshots and status badges.
+
+License
+-------
+Add a `LICENSE` file in the repository root and reference it here. If you prefer, I can add an `MIT` or `Apache-2.0` license for you.
+
+Contact
+-------
+If you want me to: convert this to `README.md`, add screenshots/badges, or create `.env.example`, tell me which option and I'll apply it.
+
+---
+File: `c:\Users\kurab\Downloads\EmpMangement\front-end\frontend.txt`
+================================================================================
+EMPLOYEE MANAGEMENT SYSTEM - FRONTEND DOCUMENTATION
+================================================================================
+
+PROJECT OVERVIEW:
+A comprehensive Employee Management System (EMS) frontend built with React, Vite,
+Tailwind CSS, and Lucide React icons. The system manages employees, attendance,
+salaries, and audit logs with a modern, responsive UI.
+
+================================================================================
+PROJECT STRUCTURE
+================================================================================
+
+front-end/
+├── index.html              # Entry HTML file
+├── package.json            # Dependencies and scripts
+├── tailwind.config.js      # Tailwind CSS configuration
+├── vite.config.js          # Vite bundler configuration
+├── eslint.config.js        # ESLint configuration
+├── public/                 # Static assets
+├── src/
+│   ├── main.jsx           # React entry point
+│   ├── index.css          # Global Tailwind styles
+│   ├── App.jsx            # Root component
+│   ├── App.css            # App styles (empty)
+│   ├── EmployeeManagementSystem.jsx  # Main app component
+│   └── assets/            # Image and media assets
+
+================================================================================
+KEY DEPENDENCIES
+================================================================================
+
+Production Dependencies:
+- react@^19.2.0           # React library
+- react-dom@^19.2.0       # React DOM rendering
+- lucide-react            # Icon library (REQUIRED - install if missing)
+
+Dev Dependencies:
+- vite@^7.2.4             # Build tool
+- @vitejs/plugin-react@^5.1.1  # React plugin for Vite
+- tailwindcss             # Utility-first CSS framework
+- eslint@^9.39.1          # Linting tool
+- eslint-plugin-react-hooks@^7.0.1
+- eslint-plugin-react-refresh@^0.4.24
+
+================================================================================
+INSTALLATION & SETUP INSTRUCTIONS
+================================================================================
+
+1. Navigate to project directory:
+   cd c:\Users\kurab\Downloads\frontend\front-end
+
+2. Install dependencies:
+   npm install
+
+3. Install missing lucide-react (if not installed):
+   npm install lucide-react
+
+4. Run development server:
+   npm run dev
+
+5. Build for production:
+   npm run build
+
+6. Preview production build:
+   npm run preview
+
+7. Run linting:
+   npm run lint
+
+================================================================================
+API CONFIGURATION
+================================================================================
+
+API Base URL: http://localhost:8080
+
+The application expects a backend API running on localhost:8080 with the
+following endpoints:
+
+- GET    /api/employees           - Fetch all employees
+- POST   /api/employees           - Create new employee
+- PUT    /api/employees/{id}      - Update employee
+- DELETE /api/employees/{id}      - Delete employee
+- POST   /api/attendance          - Mark attendance
+- GET    /api/audit               - Fetch audit logs
+
+================================================================================
+FILE CONFIGURATIONS
+================================================================================
+
+--- package.json ---
+{
+  "name": "front-end",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "lucide-react": "latest"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/react": "^19.2.5",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.4.24",
+    "globals": "^16.5.0",
+    "vite": "^7.2.4"
+  }
+}
+
+--- vite.config.js ---
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  plugins: [react()],
+})
+
+--- tailwind.config.js ---
+export default {
+  content: ["./index.html", "./src/**/*.{js,jsx,ts,tsx}"],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+};
+
+--- eslint.config.js ---
+import js from '@eslint/js'
+import globals from 'globals'
+import reactHooks from 'eslint-plugin-react-hooks'
+import reactRefresh from 'eslint-plugin-react-refresh'
+import { defineConfig, globalIgnores } from 'eslint/config'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{js,jsx}'],
+    extends: [
+      js.configs.recommended,
+      reactHooks.configs.flat.recommended,
+      reactRefresh.configs.vite,
+    ],
+    languageOptions: {
+      ecmaVersion: 2020,
+      globals: globals.browser,
+      parserOptions: {
+        ecmaVersion: 'latest',
+        ecmaFeatures: { jsx: true },
+        sourceType: 'module',
+      },
+    },
+    rules: {
+      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+    },
+  },
+])
+
+--- index.html ---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employee Management System</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
+--- src/main.jsx ---
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App.jsx'
+import './index.css'
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>,
+)
+
+--- src/index.css ---
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+--- src/App.jsx ---
+import EmployeeManagementSystem from "./EmployeeManagementSystem";
+
+function App() {
+  return <EmployeeManagementSystem />;
+}
+
+export default App;
+
+================================================================================
+MAIN COMPONENT: EmployeeManagementSystem.jsx
+================================================================================
+
+Core Features:
+1. Dashboard Tab
+   - Displays key statistics (Total Employees, Present Today, Monthly Payroll, Recent Activities)
+   - Shows recent employees and recent activities
+
+2. Employees Tab
+   - View all employees in a table format
+   - Search functionality by name, email, or position
+   - Add new employees
+   - Edit employee details
+   - Delete employees with confirmation
+
+3. Attendance Tab
+   - Mark attendance for employees
+   - Track attendance date and status (Present, Absent, Half Day, Leave)
+   - Add remarks for attendance
+
+4. Salary Tab
+   - Process salary for employees
+   - Record basic salary, allowances, and deductions
+   - Monthly/yearly salary tracking
+
+5. Audit Logs Tab
+   - View all system activities
+   - Track CREATE, UPDATE, DELETE actions
+   - Shows timestamp and user who made the change
+
+State Management:
+- activeTab: Current active tab
+- employees: Array of employee objects
+- departments: Array of departments
+- attendance: Array of attendance records
+- salaries: Array of salary records
+- auditLogs: Array of audit log entries
+- loading: Loading state for API calls
+- showModal: Modal visibility toggle
+- modalType: Type of form to display in modal
+- selectedEmployee: Currently selected employee for editing
+- searchTerm: Search filter term
+- sidebarOpen: Sidebar collapse/expand state
+- stats: Dashboard statistics
+- employeeForm, attendanceForm, salaryForm: Form states for modals
+
+Key Functions:
+- fetchEmployees(): Fetch all employees from API
+- fetchAuditLogs(): Fetch audit logs from API
+- handleCreateEmployee(): Create new employee
+- handleUpdateEmployee(): Update existing employee
+- handleDeleteEmployee(): Delete employee
+- handleMarkAttendance(): Mark attendance
+- handleProcessSalary(): Process salary
+- Various form reset functions
+
+Color Scheme:
+- Primary: Indigo (indigo-600 to indigo-800)
+- Secondary: Purple (purple-600 to purple-700)
+- Success: Green
+- Warning: Orange/Red
+- Gradients: Used throughout for modern UI
+
+Icons Used (from lucide-react):
+Users, Calendar, DollarSign, FileText, Plus, Edit2, Trash2, Search, 
+Menu, X, TrendingUp, Award, Clock
+
+================================================================================
+DEVELOPMENT WORKFLOW
+================================================================================
+
+1. Start Development:
+   npm run dev
+   Application runs on http://localhost:5173 (default Vite port)
+
+2. Code Organization:
+   - Keep components in src/ directory
+   - Use Tailwind CSS classes for styling
+   - Import required icons from lucide-react
+   - Follow React hooks best practices
+
+3. Adding New Features:
+   - Create new component files in src/
+   - Import and use in EmployeeManagementSystem.jsx or App.jsx
+   - Update API calls as needed
+
+4. Styling:
+   - Use Tailwind utility classes
+   - Maintain consistent color scheme
+   - Use gradients for modern appearance
+
+5. Testing:
+   - Run linting: npm run lint
+   - Test in development server
+   - Check responsiveness on different screen sizes
+
+6. Building:
+   - Production build: npm run build
+   - Output directory: dist/
+   - Deploy dist/ folder to production server
+
+================================================================================
+COMMON COMMANDS
+================================================================================
+
+npm install              # Install all dependencies
+npm run dev             # Start development server
+npm run build           # Build for production
+npm run preview         # Preview production build locally
+npm run lint            # Run ESLint
+npm install lucide-react  # Install lucide-react if missing
+
+PowerShell Commands:
+cd 'c:\Users\kurab\Downloads\frontend\front-end'
+npm install
+npm run dev
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+Issue: "Failed to resolve import 'lucide-react'"
+Solution: npm install lucide-react
+
+Issue: Backend API not responding
+Solution: Ensure backend is running on http://localhost:8080
+
+Issue: Port 5173 already in use
+Solution: Vite will use the next available port automatically,
+         or manually specify: npm run dev -- --port 5174
+
+Issue: Tailwind styles not applying
+Solution: Ensure index.css is imported in main.jsx
+         Check tailwind.config.js content paths
+
+Issue: ESLint errors
+Solution: Run npm run lint to identify issues
+         Fix issues or update eslint config as needed
+
+================================================================================
+RESPONSIVE DESIGN
+================================================================================
+
+The application is fully responsive using Tailwind CSS breakpoints:
+- Mobile: Default (< 640px)
+- Tablet: md (640px - 1024px)
+- Desktop: lg (1024px+)
+
+Key responsive elements:
+- Sidebar collapses on smaller screens
+- Dashboard grid adjusts columns based on screen size
+- Tables scroll horizontally on mobile
+- Modal responsive with max-width constraints
+
+================================================================================
+PERFORMANCE NOTES
+================================================================================
+
+1. React Hooks:
+   - useState for state management
+   - useEffect for side effects and data fetching
+   - Proper dependency arrays to prevent unnecessary renders
+
+2. Optimization:
+   - API calls only on component mount
+   - Search filtering done client-side
+   - Modal lazy rendering when needed
+
+3. Build Optimization:
+   - Vite provides fast build times
+   - Tree-shaking for unused code removal
+   - Code splitting for better performance
+
+================================================================================
+FUTURE ENHANCEMENTS
+================================================================================
+
+Potential improvements:
+1. Add pagination for large employee lists
+2. Implement advanced filtering options
+3. Add data export functionality (PDF, Excel)
+4. Implement user authentication
+5. Add performance charts and analytics
+6. Add bulk import functionality
+7. Implement notification system
+8. Add dark mode support
+9. Add multi-language support
+10. Implement real-time updates with WebSocket
+
+================================================================================
+NOTES FOR DEVELOPERS
+================================================================================
+
+- Always ensure lucide-react is installed
+- Backend must be running for full functionality
+- Use the provided API_BASE constant for all API calls
+- Follow existing code style and naming conventions
+- Test responsive design on multiple devices
+- Keep Tailwind configuration minimal and use utilities
+- Document any major changes or new features
+- Run linting before committing code
+- Update this documentation when significant changes are made
+
+================================================================================
+LAST UPDATED: November 26, 2025
+================================================================================
